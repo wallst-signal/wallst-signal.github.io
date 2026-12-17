@@ -67,6 +67,6 @@ dialog[open]{animation:up .38s cubic-bezier(.2,.9,.3,1)}@keyframes up{from{trans
 dialog img{border-radius:21px}dialog h2{font-size:26px;margin-top:16px}dialog p{color:var(--soft);margin:8px 0 22px}
 .go,.again,.later{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border-radius:16px}
 .go{background:var(--c);color:#fff;font-weight:700}.go:active{opacity:.75}dialog{display:none}dialog[open]{display:flex;flex-direction:column;align-items:center}
-.go[type=button]{order:1}.again{order:2;color:var(--c);font-weight:700}.later{order:3;color:var(--soft);font-size:16px;min-height:48px}
+.again{border:0;background:none;font:inherit;color:var(--c);font-weight:700;cursor:pointer}.later{color:var(--soft);font-size:16px;min-height:48px}
 @media(min-width:700px){dialog{inset:0;margin:auto;height:fit-content;max-width:420px;border-radius:34px}}
 @media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
