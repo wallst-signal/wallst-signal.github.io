@@ -70,3 +70,8 @@ dialog img{border-radius:21px}dialog h2{font-size:26px;margin-top:16px}dialog p{
 .again{border:0;background:none;font:inherit;color:var(--c);font-weight:700;cursor:pointer}.later{color:var(--soft);font-size:16px;min-height:48px}
 @media(min-width:700px){dialog{inset:0;margin:auto;height:fit-content;max-width:420px;border-radius:34px}}
 @media(prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0 12px}.picks button{min-height:52px;padding:6px;border-radius:14px;background:var(--cell);font-size:16px;line-height:1.25}.picks [aria-pressed=true]{background:var(--c);color:#fff;font-weight:700}
+.sub{border-bottom:1px solid var(--line)}.field+.sub,#rowArea[hidden]+.field{border-top:1px solid var(--line)}
+.box select{width:100%;height:56px;border:0;background:none;outline:0;font:inherit;font-weight:700;color:var(--c);text-align:right;text-align-last:right;cursor:pointer}
+.split{height:14px;border-radius:7px;background:#ffffff59;overflow:hidden;margin:18px 0 8px}.split i{display:block;height:100%;background:#fff;transition:width .35s}
+.big.long{font-size:clamp(30px,9.6vw,44px);white-space:nowrap}.field>span:first-child,.field>label{flex:0 1 auto;max-width:56%}.box{flex:1 1 40%}.box input{padding-left:4px}

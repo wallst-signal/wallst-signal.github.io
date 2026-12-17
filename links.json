@@ -1,4 +1,11 @@
 {
+ "세금": "t/us-tax/",
+ "이자": "t/savings/",
+ "환급": "t/pension/",
+ "대출": "t/loan/",
+ "부동산": "t/home-loan/",
  "배당": "t/dividend/",
+ "복리": "t/compound/",
+ "본전": "t/breakeven/",
  "물타기": "t/average-down/"
 }

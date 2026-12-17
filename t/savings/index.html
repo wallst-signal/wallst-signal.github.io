@@ -1,0 +1,32 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>예금·적금 이자 계산기 | 월가 시그널</title><meta name="description" content="예금과 적금의 세금 뗀 뒤 실제 이자를 계산합니다."><meta property="og:title" content="예금·적금 이자 계산기 | 월가 시그널"><meta property="og:description" content="예금과 적금의 세금 뗀 뒤 실제 이자를 계산합니다."><link rel="canonical" href="https://wallst-signal.github.io/t/savings/"><meta property="og:url" content="https://wallst-signal.github.io/t/savings/"><meta property="og:image" content="https://wallst-signal.github.io/t/savings/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f2f2f7"><link rel="icon" href="../../icon.png?v=e8ba8499"><link rel="stylesheet" href="../../site.css?v=58db2dfc"></head><body style="--c:#00707f"><div class="wrap">
+<header class="top"><a class="back" href="../../index.html"><svg viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2 2 10l8 8"/></svg>전체 도구</a><a class="follow" href="https://www.instagram.com/wallst_signal/">팔로우</a></header>
+<main><section class="art hero" style="view-transition-name:w-savings"><img src="art.webp?v=732224d4" alt=""><h1>예금·적금 이자 계산기</h1><p>세금 떼면 이자는 얼마일까?</p></section><div class="seg" role="group" aria-label="상품 종류" id="type"><button type="button" data-v="deposit" aria-pressed="true">예금</button><button type="button" data-v="saving" aria-pressed="false">적금</button></div>
+<p class="hint">예시 숫자가 들어 있습니다. 내 숫자로 바꿔 보세요.</p>
+<form class="form" autocomplete="off" novalidate onsubmit="return false">
+  <label class="field wide"><span>맡길 돈</span><span class="box"><input id="amt" inputmode="decimal" value="10,000,000"><i>원</i></span></label>
+  <label class="field wide"><span>금리 (세전, 연)</span><span class="box"><input id="rate" inputmode="decimal" value="3"><i>%</i></span></label>
+  <div class="field wide"><label for="months">기간</label><span class="box"><input id="months" inputmode="decimal" value="12"><i>개월</i></span>
+    <div class="quick"><button type="button" data-m="6">6개월</button><button type="button" data-m="12">12개월</button><button type="button" data-m="24">24개월</button><button type="button" data-m="36">36개월</button></div></div>
+</form>
+<p id="err" class="err" role="alert" hidden></p>
+<section id="out" class="out" aria-live="polite">
+  <p class="out-label" id="bigL">세금 떼고 받는 이자</p>
+  <p class="big" id="big"></p>
+  <dl class="rows">
+    <div id="row-total"><dt id="totalL">만기에 받는 돈</dt><dd id="total"></dd></div>
+    <div id="row-paid"><dt id="paidL">내가 넣은 돈</dt><dd id="paid"></dd></div>
+    <div id="row-gross"><dt id="grossL">세금 떼기 전 이자</dt><dd id="gross"></dd></div>
+    <div id="row-tax"><dt id="taxL">세금 15.4%</dt><dd id="tax"></dd></div>
+  </dl>
+  <p class="note" id="note"></p>
+</section>
+<p class="fine">2026년 12월 17일 세율 기준, 이자에 이자가 붙지 않는 단리 계산입니다. 비과세종합저축, 조합 예탁금, ISA처럼 세금을 덜 내는 상품은 결과가 다릅니다. 은행마다 날짜 계산이 달라 조금 차이가 날 수 있습니다.</p>
+<dialog id="gate" aria-labelledby="gateT"><img src="icon.webp?v=99f9987d" alt="" width="88" height="88"><h2 id="gateT">팔로우하고 무료로 쓰세요</h2>
+<p id="gateP">월가 시그널을 팔로우하면 예금·적금 이자 계산기가 열립니다.</p>
+<a class="go" id="gateGo" href="https://www.instagram.com/wallst_signal/" target="_blank" rel="noopener">인스타그램에서 팔로우하기</a>
+<button class="again" id="gateOpen" type="button">이미 팔로우했어요</button>
+<a class="later" href="../../index.html">전체 도구로 돌아가기</a></dialog><button class="share" type="button" data-share>이 계산기 공유하기</button><section class="more"><h2>이것도 계산해 보세요</h2><ul class="apps"><li data-cat="저축" data-tool="복리계산기매달모으면나중에얼마가될까?매달모으는돈과수익률로나중에얼마가되는지,목표금액까지매달얼마가필요한지계산합니다.복리"><a href="../compound/index.html"><img src="../compound/icon.webp?v=0d34fa4b" alt="" loading="lazy" width="60" height="60"><span><strong>복리 계산기</strong><span>매달 모으면 나중에 얼마가 될까?</span></span></a></li><li data-cat="세금" data-tool="미국주식세금계산기올해판미국주식,세금은얼마?미국주식을팔아번돈에서250만원을빼고내야할양도소득세를계산합니다.세금"><a href="../us-tax/index.html"><img src="../us-tax/icon.webp?v=282fe7f0" alt="" loading="lazy" width="60" height="60"><span><strong>미국 주식 세금 계산기</strong><span>올해 판 미국 주식, 세금은 얼마?</span></span></a></li><li data-cat="세금" data-tool="연금저축환급계산기연말정산에서얼마돌려받을까?올해연금저축과irp에넣은돈으로돌려받는세금과남은한도를계산합니다.환급"><a href="../pension/index.html"><img src="../pension/icon.webp?v=b2a03bb2" alt="" loading="lazy" width="60" height="60"><span><strong>연금저축 환급 계산기</strong><span>연말정산에서 얼마 돌려받을까?</span></span></a></li></ul></section></main>
+<footer><p>계산을 돕는 도구이며, 특정 종목을 사거나 팔라는 뜻이 아닙니다.</p><p>입력한 금액은 저장하거나 보내지 않습니다.</p></footer>
+</div><script src="../../site.js?v=6fc20a33"></script><script src="calc.js?v=27f9b2be"></script><script src="ui.js?v=9dc72365"></script></body></html>

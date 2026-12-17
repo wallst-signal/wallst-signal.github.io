@@ -2,6 +2,16 @@
 const Site = {
   num: el => { const s = el.value.replace(/,/g, "").trim(); return s === "" ? NaN : Number(s); },
   money: (v, cur) => cur === "USD" ? "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : Math.round(v).toLocaleString("ko-KR") + "원",
+  $: id => document.getElementById(id),
+  set: (id, t) => { document.getElementById(id).textContent = t; if (id === "big") document.getElementById(id).classList.toggle("long", t.length > 10); },
+  // 1억이 넘으면 「1억 6,851만 원」으로 짧게
+  won: v => {
+    const a = Math.round(Math.abs(v)), s = v < 0 && a ? "−" : ""; if (a < 1e8) return s + a.toLocaleString("ko-KR") + "원";
+    const m = Math.round(a / 1e4), r = m % 1e4; return s + Math.floor(m / 1e4).toLocaleString("ko-KR") + "억" + (r ? " " + r.toLocaleString("ko-KR") + "만" : "") + " 원";
+  },
+  fail: msg => { const e = document.getElementById("err"); e.hidden = !msg; e.textContent = msg; document.getElementById("out").hidden = !!msg; return !!msg; },
+  form: (ids, draw) => { ids.forEach(i => Site.bindNumber(document.getElementById(i), draw)); draw(); },
+  pick: (id, fn) => { const b = [...document.getElementById(id).children]; b.forEach(x => x.onclick = () => { b.forEach(y => y.setAttribute("aria-pressed", y === x)); fn(x.dataset.v); }); },
   pct: v => (v >= 0 ? "+" : "−") + Math.abs(v).toFixed(1) + "%",
   // 천 단위 쉼표를 넣되 커서가 튀지 않게 한다
   bindNumber(el, fn) {
