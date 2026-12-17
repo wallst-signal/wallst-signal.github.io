@@ -7,14 +7,14 @@ function firstPay(bal, rate, n, way) {
 }
 // 한 달씩 갚아 나간다. rate2가 있으면 switchAt개월 뒤부터 그 금리로 다시 계산한다
 function loan({ amt, rate, n, way, rate2 = null, switchAt = 60 }) {
-  let bal = amt, interest = 0, r = rate, pay = firstPay(amt, rate, n, way), after = null, last = 0;
+  let bal = amt, interest = 0, r = rate, pay = firstPay(amt, rate, n, way), after = null, last = 0; const flow = []; // 달마다 [원금, 이자]
   const first = pay;
   for (let k = 0; k < n; k++) {
     if (rate2 !== null && k === switchAt) { r = rate2; after = pay = firstPay(bal, r, n - k, way); }
     const i = bal * r / 1200, p = way === "bullet" ? (k === n - 1 ? bal : 0) : way === "principal" ? amt / n : pay - i;
-    interest += i; last = p + i; bal -= p;
+    interest += i; last = p + i; bal -= p; flow.push([p, i]);
   }
-  return { first, after, last, interest, total: amt + interest, left: bal };
+  return { first, after, last, interest, total: amt + interest, left: bal, flow };
 }
 
 // 금리 출처: 주택도시기금(nhuf.molit.go.kr) 상품 안내, 한국주택금융공사 12월 발표 보도.

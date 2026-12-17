@@ -75,3 +75,11 @@ dialog img{border-radius:21px}dialog h2{font-size:26px;margin-top:16px}dialog p{
 .box select{width:100%;height:56px;border:0;background:none;outline:0;font:inherit;font-weight:700;color:var(--c);text-align:right;text-align-last:right;cursor:pointer}
 .split{height:14px;border-radius:7px;background:#ffffff59;overflow:hidden;margin:18px 0 8px}.split i{display:block;height:100%;background:#fff;transition:width .35s}
 .big.long{font-size:clamp(30px,9.6vw,44px);white-space:nowrap}.field>span:first-child,.field>label{flex:0 1 auto;max-width:56%}.box{flex:1 1 40%}.box input{padding-left:4px}
+.chart{margin:18px 0 4px}.chart figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px;min-height:26px;font-size:16px}.chart figcaption span{font-weight:700}
+.chart canvas{display:block;width:100%;height:150px;margin-top:8px;touch-action:pan-y;cursor:crosshair;border-radius:6px}.chart canvas:focus-visible{outline-color:#fff}.chart .ends{margin-top:6px}
+.keys{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px;font-size:15px}.keys span::before{content:"";display:inline-block;width:14px;height:10px;border-radius:2px;background:#fff;margin-right:7px}.keys .bars1::before{background:#ffffff80}
+.keys .lines0::before,.keys .lines1::before,.keys .dash::before{height:3px;vertical-align:middle}.keys .lines1::before{background:#ffffff9e}.keys .dash::before{height:0;border-top:2px dashed #fff;background:none;border-radius:0}
+.make{margin-top:12px;width:100%;min-height:58px;border-radius:16px;background:var(--ink);color:#fff;font-weight:700}.make:active{opacity:.75}.make:disabled{opacity:.5}
+#card{max-height:94dvh;overflow:auto;padding-top:22px}#card img{width:min(66vw,290px,44dvh);height:auto;border-radius:18px;box-shadow:0 10px 30px #0003;-webkit-touch-callout:default}#card p{font-size:15px;margin:12px 0 14px}
+#card .save{color:var(--c);font-weight:700}
+#cardSend[hidden]+.save{display:grid;place-items:center;min-height:56px;border-radius:16px;background:var(--c);color:#fff}.hero+.hint{margin-top:14px}

@@ -19,6 +19,9 @@
     $("row-after").hidden = q.rate2 === null; if (q.rate2 !== null) set("after", won(r.after));
     $("row-interest").hidden = document.querySelector(".split").hidden = document.querySelector(".ends").hidden = !!q.unknown; set("interest", won(r.interest));
     $("barA").style.width = won8 / r.total * 100 + "%"; set("endL", "빌린 돈"); set("endR", "이자 " + Math.round(r.interest / r.total * 100) + "%");
+    $("chart").hidden = !!q.unknown; const N = years, P = Array(N).fill(0), I = Array(N).fill(0); r.flow.forEach(([p, i], k) => { P[k / 12 | 0] += p; I[k / 12 | 0] += i; });
+    Site.chart({ title: "해마다 갚는 원금과 이자", kind: "bars", x: P.map((_, i) => i + 1 + "년째"), series: [{ name: "원금", v: P }, { name: "이자", v: I }], mark: 0, fmt: won, ends: ["1년째", N > 1 ? N + "년째" : ""] });
+    Site.story(`${won(won8)}을 ${years}년 동안 ${way === "principal" ? "점점 줄여" : "매달 똑같이"} 갚는다면 (${document.querySelector("#kind [aria-pressed=true]").textContent})`);
     const cap = limit({ kind, price, area }), over = cap !== null && amt > cap + 1e-9;
     set("capL", cap === null ? "집값에서 빌린 돈의 비율" : "조건상 최대 한도"); set("cap", cap === null ? Math.round(amt / price * 100) + "%" : eok(cap));
     const old = new Date() >= new Date(2027, 0, 31) ? " 금리가 바뀌었을 수 있으니 최신 금리를 확인하세요." : "";

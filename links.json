@@ -1,4 +1,5 @@
 {
+ "연봉": "t/salary/",
  "세금": "t/us-tax/",
  "이자": "t/savings/",
  "환급": "t/pension/",

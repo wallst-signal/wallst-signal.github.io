@@ -8,7 +8,7 @@
     $("err").hidden = !bad; $("err").textContent = bad; $("out").hidden = !!bad;
     if (!bad) {
       const r = dividend({ qty, dps, price, cur });
-      $("net").textContent = m(r.net); $("monthly").textContent = m(r.monthly); $("gross").textContent = m(r.gross);
+      $("net").textContent = m(r.net); $("monthly").textContent = m(r.monthly); Site.story(`한 주에 ${m(dps)} 주는 ${cur === "KRW" ? "국내" : "미국"} 주식 ${qty.toLocaleString("ko-KR")}주를 가지고 있다면`); $("gross").textContent = m(r.gross);
       $("taxL").textContent = cur === "KRW" ? "세금 15.4%" : "세금 15%"; $("tax").textContent = m(r.tax);
       $("yld").textContent = r.yieldNet === null ? "주가를 넣어 주세요" : r.yieldNet.toFixed(2) + "%";
       $("note").textContent = r.over

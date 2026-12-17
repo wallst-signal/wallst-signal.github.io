@@ -20,6 +20,9 @@
     $("need").textContent = price < avg ? `${pct(r.needBefore)} → ${pct(r.needAfter)}` : "이미 본전 이상";
     $("extra").textContent = m(r.extra); $("inv").textContent = m(r.invested);
     $("pnlL").textContent = r.pnl < 0 ? "지금 손실" : "지금 수익"; $("pnl").textContent = m(Math.abs(r.pnl));
+    const most = Math.max(qty * 3, add * 1.2), qs = [...new Set([...Array(31).keys()].map(i => most * i / 30).concat(add))].sort((x, y) => x - y), q1 = v => (+v.toFixed(v < 10 ? 1 : 0)).toLocaleString("ko-KR");
+    Site.chart({ title: "더 살수록 바뀌는 평단", kind: "lines", x: qs.map(v => q1(v) + "주 더 사면"), series: [{ name: "평단", v: qs.map(v => averageDown({ avg, qty, price, addQty: v }).newAvg) }], mark: qs.indexOf(add), fmt: m, low: lo * .9, ref: { v: price, name: "지금 가격" }, ends: ["0주", q1(most) + "주"] });
+    Site.story(`평단 ${m(avg)}에 ${qty.toLocaleString("ko-KR")}주, 지금 가격 ${m(price)}에 ${add.toLocaleString("ko-KR")}주를 더 사면`);
     $("note").textContent = price < avg
       ? `평단은 내려가도 지금 손실 ${m(-r.pnl)}은 그대로입니다. 들어간 돈이 늘어서, 여기서 10% 더 떨어지면 손실이 ${m(r.totalQty * price * 0.1)} 더 커집니다.`
       : price > avg ? "지금 가격이 평단보다 높아서, 더 사면 평단이 올라갑니다." : "지금 가격과 평단이 같아서, 더 사도 평단은 그대로입니다.";
